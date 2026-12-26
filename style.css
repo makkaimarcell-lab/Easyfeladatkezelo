@@ -1,47 +1,118 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 body {
-    background-color: black;
-    color: rgb(47, 136, 196);
-    font-family: Arial;
-    font-size: 20px;
+  margin: 0;
+  padding: 16px;
+  background-color: black;
+  color: rgb(47, 136, 196);
+  font-family: Arial, sans-serif;
+  font-size: 20px;
+  line-height: 1.4;
+}
+
+.fejlec {
+  max-width: 900px;
+  margin: 0 auto 20px;
+  text-align: center;
+}
+
+.auth-sav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 12px;
 }
 
 h1 {
-    color: blue;
-    text-align: center;
+  margin: 8px 0 16px;
+  color: blue;
+  text-align: center;
 }
 
 h2 {
-    color: #0a9196;
+  margin-top: 0;
+  color: #0a9196;
 }
 
 p {
-    font-size: 20px;
-}
-.kartya {
-    background-color: #031042;
-    padding: 30px;
-    margin: 20px;
-    border-radius: 25px;
-    border: 1px rgb(2, 2, 29);
-}
-button {
-    background-color: #031042;
-    color: rgb(13, 130, 74);
-    padding: 12px;
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
-}
-.torlesGomb {
-    background-color: red;
-    color: white;
-    border: none;
-    border-radius: 5px;
-    padding: 5px 10px;
-    cursor: pointer;
-    margin-left: 10px;
+  font-size: 20px;
 }
 
-.torlesGomb:hover {
-    background-color: darkred;
+.tartalom {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.ertesites-sav {
+  background-color: #08245e;
+  color: #ffffff;
+  border: 1px solid #0a9196;
+  border-radius: 12px;
+  padding: 14px 18px;
+  margin-bottom: 16px;
+  font-size: 16px;
+}
+
+.kartya {
+  background-color: #031042;
+  padding: 30px;
+  margin: 20px 0;
+  border-radius: 25px;
+  border: 1px solid rgb(2, 2, 29);
+}
+
+button {
+  background-color: #031042;
+  color: rgb(13, 130, 74);
+  padding: 12px 18px;
+  border: 1px solid rgba(47, 136, 196, 0.35);
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button:hover {
+  filter: brightness(1.15);
+}
+
+.torlesGomb {
+  background-color: red;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  margin-left: 10px;
+}
+
+ul {
+  padding-left: 20px;
+}
+
+li {
+  margin-bottom: 10px;
+}
+
+@media (max-width: 600px) {
+  body {
+    padding: 12px;
+    font-size: 18px;
+  }
+
+  .kartya {
+    padding: 20px;
+    border-radius: 18px;
+  }
+
+  button {
+    width: 100%;
+  }
+
+  .torlesGomb {
+    width: auto;
+    margin-left: 8px;
+  }
 }

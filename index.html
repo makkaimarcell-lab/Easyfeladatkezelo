@@ -1,77 +1,47 @@
-
 <!DOCTYPE html>
 <html lang="hu">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TaskManager</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#031042">
+  <title>TaskManager</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-
-    <div class="nyelvvalto">
-        <label for="nyelvValaszto" data-i18n="language">Nyelv:</label>
-
-        <select id="nyelvValaszto">
-            <option value="hu">🇭🇺 Magyar</option>
-            <option value="en">🇬🇧 English</option>
-            <option value="pl">🇵🇱 Polski</option>
-        </select>
+  <header class="fejlec">
+    <h1>Teendőim</h1>
+    <div class="auth-sav">
+      <button id="belepesBtn" type="button">Bejelentkezés Google-fiókkal</button>
+      <button id="kijelentkezesBtn" type="button">Kijelentkezés</button>
     </div>
-
-    <h1 data-i18n="title">Teendőim</h1>
-
-    <button id="belepesBtn" data-i18n="login">
-        Bejelentkezés Google-fiókkal
-    </button>
-
-    <button id="kijelentkezesBtn" data-i18n="logout">
-        Kijelentkezés
-    </button>
-
     <p id="felhasznaloNev"></p>
+    <p class="udvozlo">Üdvözlök a teendőkezelő oldalon!</p>
+  </header>
 
-    <p data-i18n="welcome">
-        Üdvözöllek a teendőkezelő oldalon!
-    </p>
+  <main class="tartalom">
+    <div id="ertesitesSav" class="ertesites-sav" hidden></div>
 
-    <!-- ÉRTESÍTÉSEK -->
-    <div class="kartya">
-        <h2>Értesítések</h2>
+    <section class="kartya">
+      <h2>Saját teendőim</h2>
+      <ul id="teendoLista"></ul>
+      <button id="ujTeendoBtn" type="button">+ Új saját teendő</button>
+    </section>
 
-        <p id="ertesitesAllapot">
-            Az értesítések nincsenek engedélyezve.
-        </p>
+    <section class="kartya">
+      <h2>Közös teendők</h2>
+      <ul id="teendoLista2"></ul>
+      <button id="ujTeendoBtn2" type="button">+ Új közös teendő</button>
+    </section>
+  </main>
 
-        <button id="ertesitesEngedelyezesBtn">
-            Értesítések bekapcsolása
-        </button>
-    </div>
-
-    <!-- SAJÁT TEENDŐK -->
-    <div class="kartya">
-        <h2 data-i18n="privateTitle">Saját teendőim</h2>
-
-        <ul id="teendoLista"></ul>
-
-        <button id="ujTeendoBtn" data-i18n="privateAdd">
-            + Új saját teendő
-        </button>
-    </div>
-
-    <!-- KÖZÖS TEENDŐK -->
-    <div class="kartya">
-        <h2 data-i18n="sharedTitle">Közös teendők</h2>
-
-        <ul id="teendoLista2"></ul>
-
-        <button id="ujTeendoBtn2" data-i18n="sharedAdd">
-            + Új közös teendő
-        </button>
-    </div>
-
-    <script type="module" src="script.js"></script>
-
+  <script type="module" src="script.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+  </script>
 </body>
 </html>
