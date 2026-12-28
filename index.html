@@ -1,31 +1,75 @@
+
 <!DOCTYPE html>
 <html lang="hu">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TaskManager</title>
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080d16">
+    <title>TaskManager</title>
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <h1>Teendőim</h1>
-  <button id="belepesBtn" type="button">Bejelentkezés Google-fiókkal</button>
-  <button id="kijelentkezesBtn" type="button">Kijelentkezés</button>
 
-  <p id="felhasznaloNev"></p>
-  <p>Üdvözlök a teendőkezelő oldalon!</p>
+    <header class="topbar">
+        <h1>TaskManager</h1>
 
-  <div class="kartya">
-    <h2>Saját teendőim</h2>
-    <ul id="teendoLista"></ul>
-    <button id="ujTeendoBtn" type="button">+ Új saját teendő</button>
-  </div>
+        <select id="nyelvValaszto" aria-label="Nyelv">
+            <option value="hu">Magyar</option>
+            <option value="en">English</option>
+            <option value="pl">Polski</option>
+        </select>
+    </header>
 
-  <div class="kartya">
-    <h2>Közös teendők</h2>
-    <ul id="teendoLista2"></ul>
-    <button id="ujTeendoBtn2" type="button">+ Új közös teendő</button>
-  </div>
+    <main class="container">
 
-  <script type="module" src="script.js"></script>
+        <section class="panel login-card">
+            <div>
+                <h2 id="fiokCim">Fiók</h2>
+                <p id="felhasznaloNev">Nincs bejelentkezve</p>
+            </div>
+
+            <div class="login-buttons">
+                <button id="belepesBtn">Bejelentkezés Google-fiókkal</button>
+                <button id="kijelentkezesBtn" class="secondary" hidden>
+                    Kijelentkezés
+                </button>
+            </div>
+        </section>
+
+        <section class="panel notification-card">
+            <h2>Értesítések</h2>
+            <p id="ertesitesAllapot">
+                Értesítések nincsenek engedélyezve.
+            </p>
+            <button id="ertesitesEngedelyezesBtn">
+                Értesítések engedélyezése
+            </button>
+        </section>
+
+        <section class="panel task-section">
+            <div class="section-heading">
+                <h2>Saját feladatok</h2>
+                <button id="ujTeendoBtn">+ Új saját feladat</button>
+            </div>
+
+            <ul id="teendoLista" class="task-list"></ul>
+        </section>
+
+        <section class="panel task-section">
+            <div class="section-heading">
+                <h2>Közös feladatok</h2>
+                <button id="ujTeendoBtn2">+ Új közös feladat</button>
+            </div>
+
+            <ul id="teendoLista2" class="task-list"></ul>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>TaskManager</p>
+    </footer>
+
+    <script type="module" src="script.js"></script>
 </body>
 </html>
